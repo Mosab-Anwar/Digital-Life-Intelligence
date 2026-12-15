@@ -1,0 +1,9 @@
+DEFINE
+MEASURE 'Students'[Survey Records] = COUNTROWS('Students')
+MEASURE 'Students'[Heavy Use %] = DIVIDE(CALCULATE([Survey Records], KEEPFILTERS('Students'[SocialMediaHours] = "More than 3 hours")), [Survey Records])
+MEASURE 'Students'[Significant Impact %] = DIVIDE(CALCULATE([Survey Records], KEEPFILTERS('Students'[ProductivityImpact] = "Significantly")), [Survey Records])
+MEASURE 'Students'[Focus Loss %] = DIVIDE(CALCULATE([Survey Records], KEEPFILTERS('Students'[FocusReduction] IN {"Moderately", "Significantly"})), [Survey Records])
+MEASURE 'Students'[Frequent Procrastination %] = DIVIDE(CALCULATE([Survey Records], KEEPFILTERS('Students'[Procrastination] IN {"Often", "Always"})), [Survey Records])
+MEASURE 'Students'[Daily Usage Share %] = DIVIDE([Survey Records], CALCULATE([Survey Records], ALLSELECTED('Students'[SocialMediaHours])))
+MEASURE 'Students'[Platform Share %] = DIVIDE([Survey Records], CALCULATE([Survey Records], ALLSELECTED('Students'[MostUsedPlatform])))
+EVALUATE ROW("Survey records", [Survey Records], "Heavy use", [Heavy Use %], "Impact", [Significant Impact %], "Focus loss", [Focus Loss %])
