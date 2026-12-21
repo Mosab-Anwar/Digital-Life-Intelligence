@@ -64,8 +64,10 @@ jupyter notebook
 
 Run the notebooks in the following order:
 
-1. `notebooks/01_EDA.ipynb` — loads the original CSV, performs data preparation and exploratory analysis, and generates the cleaned dataset and analysis outputs.
-2. `notebooks/02_Machine_Learning.ipynb` — uses the cleaned dataset to train and evaluate the classification models.
+1. `notebooks/01_EDA.ipynb` — loads the original CSV, performs data preparation and exploratory analysis, saves `data/students_clean.csv`, and generates the EDA charts and `results/duplicate_sensitivity.csv`.
+2. `notebooks/02_Machine_Learning.ipynb` — uses the cleaned dataset to train and evaluate the classification models, then generates the model metrics and confusion matrices in `results/`.
+
+Both notebooks create the `results/` directory automatically when run from the repository root.
 
 ## Scope
 
